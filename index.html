@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practica C rellenando huecos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">Lenguaje C</p>
+      <h1>Practica programación rellenando huecos</h1>
+      <p class="subtitle">
+        Elige un concepto, completa los huecos del programa y valida tus respuestas.
+        Hay 10 ejercicios por bloque: asignaciones, condicionales, bucles y funciones.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel" id="conceptPanel">
+      <div class="section-title">
+        <div>
+          <h2>Selecciona el concepto que quieres practicar</h2>
+          <p>Después podrás filtrar por dificultad: fácil, medio o avanzado.</p>
+        </div>
+      </div>
+
+      <div class="concept-grid">
+        <button class="concept-card" data-concept="asignaciones">
+          <span>Asignaciones</span>
+          <small>Variables, operaciones, acumuladores y conversiones.</small>
+        </button>
+        <button class="concept-card" data-concept="condicionales">
+          <span>Condicionales</span>
+          <small>if, else, operadores relacionales y operadores lógicos.</small>
+        </button>
+        <button class="concept-card" data-concept="bucles">
+          <span>Bucles</span>
+          <small>while, do while, for, contadores y acumuladores.</small>
+        </button>
+        <button class="concept-card" data-concept="funciones">
+          <span>Funciones</span>
+          <small>Parámetros, return, prototipos y llamadas a funciones.</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="practice-layout hidden" id="practicePanel">
+      <aside class="exercise-list panel">
+        <button id="backButton" class="secondary-button full-width">← Cambiar concepto</button>
+        <h2 id="conceptTitle">Concepto</h2>
+
+        <label class="filter-label" for="difficultyFilter">Filtrar por dificultad</label>
+        <select id="difficultyFilter" class="difficulty-select">
+          <option value="todos">Todos los niveles</option>
+          <option value="facil">Fácil</option>
+          <option value="medio">Medio</option>
+          <option value="avanzado">Avanzado</option>
+        </select>
+
+        <div id="exerciseButtons"></div>
+      </aside>
+
+      <section class="exercise-panel panel">
+        <div class="exercise-header">
+          <div>
+            <p class="eyebrow" id="exerciseMeta">Ejercicio</p>
+            <h2 id="exerciseTitle">Título</h2>
+          </div>
+          <button id="resetButton" class="secondary-button">Reiniciar ejercicio</button>
+        </div>
+
+        <div class="statement">
+          <h3>Enunciado</h3>
+          <p id="statementText"></p>
+        </div>
+
+        <form id="exerciseForm">
+          <pre class="code-box"><code id="codeBlock"></code></pre>
+          <div class="actions">
+            <button type="submit" class="primary-button">Validar respuestas</button>
+            <button type="button" id="showSolutionButton" class="secondary-button">Mostrar solución</button>
+          </div>
+        </form>
+
+        <section id="feedback" class="feedback hidden" aria-live="polite"></section>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <p>Recurso didáctico para practicar programación en C.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
